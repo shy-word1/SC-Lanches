@@ -20,7 +20,7 @@ const photo=(id)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=720
 const products=[
 [1,'Smash Burger','Hambúrgueres','Dois smash burgers, queijo cheddar e molho da casa.',2790,'photo-1568901346375-23c9450c58cd'],
 [2,'Cheese Bacon','Hambúrgueres','Hambúrguer artesanal, cheddar e bacon crocante.',3190,'photo-1553979459-d2229ba7433a'],
-[3,'Classic Burger','Hambúrgueres','Carne grelhada, alface, tomate e queijo.',2490,'photo- burger'],
+[3,'Classic Burger','Hambúrgueres','Carne grelhada, alface, tomate e queijo.',2490,'photo-1568901346375-23c9450c58cd'],
 [4,'Chicken Crispy','Hambúrgueres','Frango empanado crocante e molho especial.',2690,'photo-1606755962773-d324e0a13086'],
 [5,'Duplo Cheddar','Hambúrgueres','Dois hambúrgueres e muito cheddar.',3490,'photo-1550547660-d9450f859349'],
 [6,'BBQ Bacon','Hambúrgueres','Bacon, cebola e molho barbecue.',3290,'photo-1553979459-d2229ba7433a'],
@@ -41,9 +41,9 @@ const products=[
 [21,'Suco de Laranja','Bebidas','Suco gelado.',900,'photo-1600271886742-f049cd451bba'],
 [22,'Milk-shake Chocolate','Bebidas','Milk-shake cremoso de chocolate.',1690,'photo-1572490122747-3968b75cc699'],
 [23,'Brownie','Sobremesas','Brownie de chocolate.',1290,'photo-1606313564200-e75d5e30476c'],
-[24,'Açaí','Sobremesas','Açaí com acompanhamentos.',1890,'photo- frozen'],
+[24,'Açaí','Sobremesas','Açaí com acompanhamentos.',1890,'photo-1511690743698-d9d85f2fbf38'],
 [25,'Churros','Sobremesas','Churros com doce de leite.',1490,'photo-1624371414361-e670edf4898d'],
-[26,'Pudim','Sobremesas','Pudim tradicional com calda.',990,'photo-1551024506-0 os8d3d9f5']
+[26,'Pudim','Sobremesas','Pudim tradicional com calda.',990,'photo-1606313564200-e75d5e30476c']
 ].map(p=>({id:p[0],name:p[1],category:p[2],description:p[3],price:p[4],image:p[5].startsWith('photo-')?photo(p[5]):photo('photo-1568901346375-23c9450c58cd')}));
 const categories=['Todos',...new Set(products.map(p=>p.category))];let active='Todos',cart={},authMode='login',user=null,step=0;
 const money=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
