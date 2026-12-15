@@ -25,3 +25,7 @@ The current checkout is a UI scaffold and does not charge customers. For real pa
 
 ## Deployment
 Import this repository into Vercel. Framework preset: Vite. Build command: `npm run build`; output directory: `dist`. Add the two Supabase environment variables in Vercel project settings.
+
+
+## PIX QR Code (Supabase Edge Function)
+The checkout can request a PIX BR Code payload from `supabase/functions/create-pix`. Deploy it with the Supabase CLI (`supabase functions deploy create-pix`) after linking the project. Configure these Edge Function secrets in Supabase Dashboard > Edge Functions > Secrets: `PIX_KEY` (the receiving PIX key), `PIX_MERCHANT_NAME` (registered recipient name, up to 25 characters), and `PIX_MERCHANT_CITY` (recipient city, up to 15 characters). The PIX key is deliberately not committed to GitHub or exposed as a frontend environment variable. The function returns a QR payload and copy-and-paste code with the order amount. This basic static-key BR Code does not verify receipt or reconcile payments; check the bank account manually or integrate a payment provider and verified webhook before marking orders paid.
